@@ -1,0 +1,812 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101014">
+    <meta name="description" content="FitTrack Pro - Your personal fitness tracker, workout planner and daily fitness companion.">
+
+    <title>FitTrack Pro | Your Fitness Companion</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-dumbbell"></i>
+            </div>
+            <h2>FitTrack <span>Pro</span></h2>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-heading">MENU</p>
+
+            <a href="#dashboard" class="nav-link active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#exercises" class="nav-link">
+                <i class="fa-solid fa-person-running"></i>
+                <span>Exercise Library</span>
+            </a>
+
+            <a href="#muscles" class="nav-link">
+                <i class="fa-solid fa-dumbbell"></i>
+                <span>Muscle Explorer</span>
+            </a>
+
+            <a href="#planner" class="nav-link">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Workout Planner</span>
+            </a>
+
+            <a href="#daily-routine" class="nav-link">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Daily Routine</span>
+            </a>
+
+            <a href="#reminders" class="nav-link">
+                <i class="fa-solid fa-bell"></i>
+                <span>Reminders</span>
+            </a>
+
+            <a href="#progress" class="nav-link">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Progress</span>
+            </a>
+
+            <a href="#habits" class="nav-link">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span>Health Habits</span>
+            </a>
+
+            <a href="#achievements" class="nav-link">
+                <i class="fa-solid fa-trophy"></i>
+                <span>Achievements</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="#profile" class="nav-link">
+                <i class="fa-solid fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="#settings" class="nav-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="page-heading">
+                <h1 id="pageTitle">Dashboard</h1>
+                <p>Your personal fitness journey starts here.</p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button class="icon-btn notification-btn" id="notificationToggle" aria-label="Notifications">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="user-avatar" id="userAvatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section class="content-section" id="dashboard">
+
+            <div class="welcome-banner">
+
+                <div class="welcome-text">
+                    <p class="eyebrow">YOUR FITNESS OVERVIEW</p>
+                    <h2>Welcome back, <span id="welcomeName">Athlete</span>!</h2>
+                    <p>Consistency is the key to achieving your fitness goals.</p>
+
+                    <a href="#daily-routine" class="primary-btn">
+                        Start Today's Workout
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="welcome-illustration">
+                    <i class="fa-solid fa-person-running"></i>
+                </div>
+
+            </div>
+
+
+            <!-- FITNESS STATISTICS -->
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <p>Calories Burned</p>
+                    <h3 id="caloriesBurned">0 <small>kcal</small></h3>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-dumbbell"></i>
+                    </div>
+                    <p>Workouts Completed</p>
+                    <h3 id="workoutsCompleted">0</h3>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <p>Active Minutes</p>
+                    <h3 id="activeMinutes">0 <small>min</small></h3>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon pink">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <p>Current Streak</p>
+                    <h3 id="currentStreak">0 <small>days</small></h3>
+                </article>
+
+            </div>
+
+
+            <!-- TODAY'S WORKOUT -->
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR SCHEDULE</p>
+                    <h2>Today's Workout</h2>
+                </div>
+                <a href="#planner" class="text-link">View Planner</a>
+            </div>
+
+            <div class="today-workout" id="todayWorkout">
+                <div class="empty-state">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <p>No workout scheduled yet.</p>
+                    <a href="#planner">Create your workout</a>
+                </div>
+            </div>
+
+
+            <!-- RECOMMENDED WORKOUTS -->
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PERSONALIZED FOR YOU</p>
+                    <h2>Recommended Exercises</h2>
+                </div>
+                <a href="#exercises" class="text-link">Explore All</a>
+            </div>
+
+            <div class="exercise-grid" id="recommendedExercises">
+                <!-- Recommendations will be rendered using JavaScript -->
+            </div>
+
+        </section>
+
+
+        <!-- ================= FITNESS PROFILE ================= -->
+
+        <section class="content-section" id="profile">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PERSONAL INFORMATION</p>
+                    <h2>Fitness Profile</h2>
+                    <p>Set up your profile and fitness preferences.</p>
+                </div>
+            </div>
+
+            <form id="profileForm" class="form-card">
+
+                <div class="form-group">
+                    <label for="userName">Full Name</label>
+                    <input type="text" id="userName" placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="userAge">Age</label>
+                    <input type="number" id="userAge" min="13" max="100" placeholder="Enter your age">
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender Preference</label>
+                    <select id="gender">
+                        <option value="">Select an option</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="prefer-not-to-say">Prefer not to say</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="height">Height (cm)</label>
+                    <input type="number" id="height" min="50" max="250" placeholder="e.g. 170">
+                </div>
+
+                <div class="form-group">
+                    <label for="weight">Weight (kg)</label>
+                    <input type="number" id="weight" min="20" max="300" step="0.1" placeholder="e.g. 65">
+                </div>
+
+                <div class="form-group">
+                    <label for="fitnessLevel">Fitness Experience</label>
+                    <select id="fitnessLevel">
+                        <option value="">Select experience</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fitnessGoal">Fitness Goal</label>
+                    <select id="fitnessGoal">
+                        <option value="">Select your goal</option>
+                        <option value="weight-loss">Weight Loss</option>
+                        <option value="muscle-building">Muscle Building</option>
+                        <option value="strength">Strength Training</option>
+                        <option value="general-fitness">General Fitness</option>
+                        <option value="flexibility">Flexibility</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="equipment">Available Equipment</label>
+                    <select id="equipment">
+                        <option value="bodyweight">Bodyweight Only</option>
+                        <option value="dumbbells">Dumbbells</option>
+                        <option value="gym">Full Gym Equipment</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Save Profile
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= EXERCISE LIBRARY ================= -->
+
+        <section class="content-section" id="exercises">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DISCOVER AND TRAIN</p>
+                    <h2>Exercise Library</h2>
+                </div>
+            </div>
+
+            <div class="filter-bar">
+
+                <input type="search" id="exerciseSearch" placeholder="Search exercises...">
+
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="strength">Strength</option>
+                    <option value="cardio">Cardio</option>
+                    <option value="flexibility">Flexibility</option>
+                    <option value="core">Core</option>
+                </select>
+
+                <select id="difficultyFilter">
+                    <option value="all">All Levels</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+
+            </div>
+
+            <div class="exercise-grid" id="exerciseGrid">
+                <!-- Exercise cards will be rendered using JavaScript -->
+            </div>
+
+        </section>
+
+
+        <!-- ================= MUSCLE EXPLORER ================= -->
+
+        <section class="content-section" id="muscles">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TARGET YOUR TRAINING</p>
+                    <h2>Muscle Explorer</h2>
+                    <p>Select a muscle group to explore relevant exercises.</p>
+                </div>
+            </div>
+
+            <div class="muscle-grid" id="muscleGrid">
+
+                <button class="muscle-card" data-muscle="chest">
+                    <i class="fa-solid fa-dumbbell"></i>
+                    <span>Chest</span>
+                </button>
+
+                <button class="muscle-card" data-muscle="back">
+                    <i class="fa-solid fa-person"></i>
+                    <span>Back</span>
+                </button>
+
+                <button class="muscle-card" data-muscle="shoulders">
+                    <i class="fa-solid fa-child"></i>
+                    <span>Shoulders</span>
+                </button>
+
+                <button class="muscle-card" data-muscle="biceps">
+                    <i class="fa-solid fa-hand-fist"></i>
+                    <span>Biceps</span>
+                </button>
+
+                <button class="muscle-card" data-muscle="triceps">
+                    <i class="fa-solid fa-hand"></i>
+                    <span>Triceps</span>
+                </button>
+
+                <button class="muscle-card" data-muscle="abs">
+                    <i class="fa-solid fa-person"></i>
+                    <span>Abs</span>
+                </button>
+
+                <button class="muscle-card" data-muscle="legs">
+                    <i class="fa-solid fa-person-walking"></i>
+                    <span>Legs</span>
+                </button>
+
+                <button class="muscle-card" data-muscle="glutes">
+                    <i class="fa-solid fa-person"></i>
+                    <span>Glutes</span>
+                </button>
+
+                <button class="muscle-card" data-muscle="calves">
+                    <i class="fa-solid fa-shoe-prints"></i>
+                    <span>Calves</span>
+                </button>
+
+            </div>
+
+            <div class="exercise-grid" id="muscleExercises">
+                <!-- Selected muscle exercises -->
+            </div>
+
+        </section>
+
+
+        <!-- ================= WORKOUT PLANNER ================= -->
+
+        <section class="content-section" id="planner">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PLAN YOUR FITNESS</p>
+                    <h2>Workout Planner</h2>
+                </div>
+                <button class="primary-btn" id="createWorkoutBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Create Routine
+                </button>
+            </div>
+
+            <div class="planner-card">
+
+                <div class="form-group">
+                    <label for="routineName">Routine Name</label>
+                    <input type="text" id="routineName" placeholder="e.g. Upper Body Workout">
+                </div>
+
+                <div class="form-group">
+                    <label for="routineDay">Workout Day</label>
+                    <select id="routineDay">
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+                        <option value="Sunday">Sunday</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="routineTime">Workout Time</label>
+                    <input type="time" id="routineTime">
+                </div>
+
+                <button type="button" class="primary-btn" id="saveRoutineBtn">
+                    Save Routine
+                </button>
+
+            </div>
+
+            <div class="routine-grid" id="routineGrid">
+                <!-- Scheduled routines -->
+            </div>
+
+        </section>
+
+
+        <!-- ================= DAILY ROUTINE ================= -->
+
+        <section class="content-section" id="daily-routine">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TODAY'S FITNESS PLAN</p>
+                    <h2>Daily Routine</h2>
+                </div>
+                <span id="routineDate"></span>
+            </div>
+
+            <div class="daily-progress-card">
+                <p>Today's Completion</p>
+                <h3 id="dailyCompletion">0%</h3>
+                <div class="progress-track">
+                    <div class="progress-fill" id="dailyProgressBar"></div>
+                </div>
+            </div>
+
+            <div class="daily-exercise-list" id="dailyExerciseList">
+                <!-- Daily exercises -->
+            </div>
+
+            <button class="primary-btn" id="completeWorkoutBtn">
+                Complete Workout
+            </button>
+
+        </section>
+
+
+        <!-- ================= WORKOUT TIMER ================= -->
+
+        <section class="content-section" id="workout-timer">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">STAY ON TRACK</p>
+                    <h2>Workout Timer</h2>
+                </div>
+            </div>
+
+            <div class="timer-card">
+
+                <p id="timerMode">Exercise Timer</p>
+
+                <div class="timer-display" id="timerDisplay">
+                    00:30
+                </div>
+
+                <div class="timer-controls">
+                    <button class="icon-btn" id="timerResetBtn" aria-label="Reset timer">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </button>
+
+                    <button class="primary-btn" id="timerStartBtn">
+                        <i class="fa-solid fa-play"></i>
+                        Start
+                    </button>
+
+                    <button class="icon-btn" id="timerPauseBtn" aria-label="Pause timer">
+                        <i class="fa-solid fa-pause"></i>
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= REMINDERS ================= -->
+
+        <section class="content-section" id="reminders">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">NEVER MISS A WORKOUT</p>
+                    <h2>Workout Reminders</h2>
+                </div>
+            </div>
+
+            <div class="form-card">
+
+                <div class="form-group">
+                    <label for="reminderTitle">Reminder Title</label>
+                    <input type="text" id="reminderTitle" placeholder="e.g. Morning Workout">
+                </div>
+
+                <div class="form-group">
+                    <label for="reminderTime">Reminder Time</label>
+                    <input type="time" id="reminderTime">
+                </div>
+
+                <div class="form-group">
+                    <label for="reminderDays">Repeat</label>
+                    <select id="reminderDays">
+                        <option value="once">Once</option>
+                        <option value="daily">Every Day</option>
+                        <option value="weekdays">Weekdays</option>
+                    </select>
+                </div>
+
+                <button class="primary-btn" id="addReminderBtn">
+                    Add Reminder
+                </button>
+
+                <button class="secondary-btn" id="enableNotificationsBtn">
+                    Enable Browser Notifications
+                </button>
+
+            </div>
+
+            <div class="reminder-list" id="reminderList">
+                <!-- Saved reminders -->
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROGRESS ANALYTICS ================= -->
+
+        <section class="content-section" id="progress">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TRACK YOUR IMPROVEMENT</p>
+                    <h2>Progress Analytics</h2>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+
+                <div class="chart-card">
+                    <h3>Weekly Workout Activity</h3>
+                    <canvas id="weeklyWorkoutChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Workout Distribution</h3>
+                    <canvas id="workoutDistributionChart"></canvas>
+                </div>
+
+            </div>
+
+            <div class="form-card">
+
+                <h3>Personal Records</h3>
+
+                <div class="form-group">
+                    <label for="recordExercise">Exercise</label>
+                    <input type="text" id="recordExercise" placeholder="Exercise name">
+                </div>
+
+                <div class="form-group">
+                    <label for="recordValue">Record (kg or repetitions)</label>
+                    <input type="number" id="recordValue" min="0" step="0.5">
+                </div>
+
+                <button class="primary-btn" id="saveRecordBtn">
+                    Save Personal Record
+                </button>
+
+                <div id="personalRecords"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HEALTH HABITS ================= -->
+
+        <section class="content-section" id="habits">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">BUILD HEALTHY HABITS</p>
+                    <h2>Health Habit Tracker</h2>
+                </div>
+            </div>
+
+            <div class="habit-grid">
+
+                <div class="habit-card">
+                    <i class="fa-solid fa-glass-water"></i>
+                    <h3>Water Intake</h3>
+                    <p><span id="waterAmount">0</span> / 8 glasses</p>
+                    <button class="secondary-btn" id="addWaterBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Glass
+                    </button>
+                </div>
+
+                <div class="habit-card">
+                    <i class="fa-solid fa-moon"></i>
+                    <h3>Sleep Tracker</h3>
+                    <label for="sleepHours">Hours Slept</label>
+                    <input type="number" id="sleepHours" min="0" max="24" step="0.5">
+                    <button class="secondary-btn" id="saveSleepBtn">
+                        Save Sleep
+                    </button>
+                </div>
+
+                <div class="habit-card">
+                    <i class="fa-solid fa-person-walking"></i>
+                    <h3>Daily Activity</h3>
+                    <label for="dailySteps">Steps Completed</label>
+                    <input type="number" id="dailySteps" min="0" placeholder="Enter steps">
+                    <button class="secondary-btn" id="saveStepsBtn">
+                        Save Steps
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ACHIEVEMENTS ================= -->
+
+        <section class="content-section" id="achievements">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">CELEBRATE YOUR PROGRESS</p>
+                    <h2>Achievements</h2>
+                </div>
+            </div>
+
+            <div class="achievement-grid" id="achievementGrid">
+
+                <article class="achievement-card">
+                    <i class="fa-solid fa-medal"></i>
+                    <h3>First Workout</h3>
+                    <p>Complete your first workout.</p>
+                    <span class="achievement-status">Locked</span>
+                </article>
+
+                <article class="achievement-card">
+                    <i class="fa-solid fa-fire"></i>
+                    <h3>Consistency</h3>
+                    <p>Maintain a 7-day workout streak.</p>
+                    <span class="achievement-status">Locked</span>
+                </article>
+
+                <article class="achievement-card">
+                    <i class="fa-solid fa-trophy"></i>
+                    <h3>Fitness Champion</h3>
+                    <p>Complete 30 workouts.</p>
+                    <span class="achievement-status">Locked</span>
+                </article>
+
+                <article class="achievement-card">
+                    <i class="fa-solid fa-star"></i>
+                    <h3>Weekly Warrior</h3>
+                    <p>Complete all planned workouts in a week.</p>
+                    <span class="achievement-status">Locked</span>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SETTINGS ================= -->
+
+        <section class="content-section" id="settings">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PERSONALIZE YOUR EXPERIENCE</p>
+                    <h2>Settings</h2>
+                </div>
+            </div>
+
+            <div class="form-card">
+
+                <div class="form-group">
+                    <label for="themePreference">Appearance</label>
+                    <select id="themePreference">
+                        <option value="dark">Dark Mode</option>
+                        <option value="light">Light Mode</option>
+                    </select>
+                </div>
+
+                <button class="secondary-btn" id="exportDataBtn">
+                    <i class="fa-solid fa-download"></i>
+                    Export My Data
+                </button>
+
+                <button class="secondary-btn" id="resetDataBtn">
+                    <i class="fa-solid fa-trash"></i>
+                    Reset Application Data
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+            <p>© <span id="currentYear"></span> FitTrack Pro. All rights reserved.</p>
+            <p>Train Smart. Stay Consistent. Get Stronger.</p>
+        </footer>
+
+    </main>
+
+
+    <!-- ================= NOTIFICATION TOAST ================= -->
+
+    <div class="toast-container" id="toastContainer" aria-live="polite">
+    </div>
+
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
