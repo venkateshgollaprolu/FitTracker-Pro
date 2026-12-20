@@ -9,19 +9,16 @@
 
     <title>FitTrack Pro | Your Fitness Companion</title>
 
-    <!-- Fonts -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Icons -->
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <!-- Application CSS -->
     <link rel="stylesheet" href="style.css">
-
-    <!-- PWA manifest will be created in a later stage -->
-    <link rel="manifest" href="manifest.json">
 </head>
 
 <body>
@@ -163,6 +160,7 @@
             <div class="welcome-banner">
 
                 <div class="welcome-text">
+
                     <p class="eyebrow">YOUR FITNESS OVERVIEW</p>
 
                     <h2>
@@ -178,6 +176,7 @@
                         Start Today's Workout
                         <i class="fa-solid fa-arrow-right"></i>
                     </a>
+
                 </div>
 
                 <div class="welcome-illustration">
@@ -360,6 +359,7 @@
                 <!-- WEEKLY WORKOUT DAYS -->
 
                 <div class="form-group full-width">
+
                     <label>Available Workout Days</label>
 
                     <div class="availability-grid">
@@ -400,6 +400,7 @@
                         </label>
 
                     </div>
+
                 </div>
 
 
@@ -460,7 +461,6 @@
                     </div>
 
                 </div>
-
 
                 <button type="submit" class="primary-btn">
                     <i class="fa-solid fa-floppy-disk"></i>
@@ -528,47 +528,47 @@
 
             <div class="muscle-grid" id="muscleGrid">
 
-                <button class="muscle-card" data-muscle="chest">
+                <button type="button" class="muscle-card" data-muscle="chest">
                     <i class="fa-solid fa-dumbbell"></i>
                     <span>Chest</span>
                 </button>
 
-                <button class="muscle-card" data-muscle="back">
+                <button type="button" class="muscle-card" data-muscle="back">
                     <i class="fa-solid fa-person"></i>
                     <span>Back</span>
                 </button>
 
-                <button class="muscle-card" data-muscle="shoulders">
+                <button type="button" class="muscle-card" data-muscle="shoulders">
                     <i class="fa-solid fa-child"></i>
                     <span>Shoulders</span>
                 </button>
 
-                <button class="muscle-card" data-muscle="biceps">
+                <button type="button" class="muscle-card" data-muscle="biceps">
                     <i class="fa-solid fa-hand-fist"></i>
                     <span>Biceps</span>
                 </button>
 
-                <button class="muscle-card" data-muscle="triceps">
+                <button type="button" class="muscle-card" data-muscle="triceps">
                     <i class="fa-solid fa-hand"></i>
                     <span>Triceps</span>
                 </button>
 
-                <button class="muscle-card" data-muscle="abs">
+                <button type="button" class="muscle-card" data-muscle="abs">
                     <i class="fa-solid fa-person"></i>
                     <span>Abs</span>
                 </button>
 
-                <button class="muscle-card" data-muscle="legs">
+                <button type="button" class="muscle-card" data-muscle="legs">
                     <i class="fa-solid fa-person-walking"></i>
                     <span>Legs</span>
                 </button>
 
-                <button class="muscle-card" data-muscle="glutes">
+                <button type="button" class="muscle-card" data-muscle="glutes">
                     <i class="fa-solid fa-person"></i>
                     <span>Glutes</span>
                 </button>
 
-                <button class="muscle-card" data-muscle="calves">
+                <button type="button" class="muscle-card" data-muscle="calves">
                     <i class="fa-solid fa-shoe-prints"></i>
                     <span>Calves</span>
                 </button>
@@ -592,7 +592,7 @@
                     <h2>Workout Planner</h2>
                 </div>
 
-                <button class="primary-btn" id="createWorkoutBtn">
+                <button type="button" class="primary-btn" id="createWorkoutBtn">
                     <i class="fa-solid fa-plus"></i>
                     Create Routine
                 </button>
@@ -674,8 +674,7 @@
                 <h3 id="dailyCompletion">0%</h3>
 
                 <div class="progress-track">
-                    <div class="progress-fill"
-                         id="dailyProgressBar"></div>
+                    <div class="progress-fill" id="dailyProgressBar"></div>
                 </div>
 
             </div>
@@ -684,7 +683,7 @@
                 <!-- Today's exercise list -->
             </div>
 
-            <button class="primary-btn" id="completeWorkoutBtn">
+            <button type="button" class="primary-btn" id="completeWorkoutBtn">
                 <i class="fa-solid fa-check"></i>
                 Complete Workout
             </button>
@@ -713,18 +712,20 @@
 
                 <div class="timer-controls">
 
-                    <button class="icon-btn"
+                    <button type="button"
+                            class="icon-btn"
                             id="timerResetBtn"
                             aria-label="Reset timer">
                         <i class="fa-solid fa-rotate-left"></i>
                     </button>
 
-                    <button class="primary-btn" id="timerStartBtn">
+                    <button type="button" class="primary-btn" id="timerStartBtn">
                         <i class="fa-solid fa-play"></i>
                         Start
                     </button>
 
-                    <button class="icon-btn"
+                    <button type="button"
+                            class="icon-btn"
                             id="timerPauseBtn"
                             aria-label="Pause timer">
                         <i class="fa-solid fa-pause"></i>
@@ -760,9 +761,7 @@
 
                 <div class="form-group">
                     <label for="reminderTime">Reminder Time</label>
-                    <input type="time"
-                           id="reminderTime"
-                           required>
+                    <input type="time" id="reminderTime" required>
                 </div>
 
                 <div class="form-group">
@@ -840,7 +839,7 @@
                            step="0.5">
                 </div>
 
-                <button class="primary-btn" id="saveRecordBtn">
+                <button type="button" class="primary-btn" id="saveRecordBtn">
                     Save Personal Record
                 </button>
 
@@ -876,7 +875,7 @@
                         <span id="waterAmount">0</span> / 8 glasses
                     </p>
 
-                    <button class="secondary-btn" id="addWaterBtn">
+                    <button type="button" class="secondary-btn" id="addWaterBtn">
                         <i class="fa-solid fa-plus"></i>
                         Add Glass
                     </button>
@@ -898,7 +897,7 @@
                            max="24"
                            step="0.5">
 
-                    <button class="secondary-btn" id="saveSleepBtn">
+                    <button type="button" class="secondary-btn" id="saveSleepBtn">
                         Save Sleep
                     </button>
 
@@ -918,7 +917,7 @@
                            min="0"
                            placeholder="Enter steps">
 
-                    <button class="secondary-btn" id="saveStepsBtn">
+                    <button type="button" class="secondary-btn" id="saveStepsBtn">
                         Save Steps
                     </button>
 
@@ -997,12 +996,12 @@
                     </select>
                 </div>
 
-                <button class="secondary-btn" id="exportDataBtn">
+                <button type="button" class="secondary-btn" id="exportDataBtn">
                     <i class="fa-solid fa-download"></i>
                     Export My Data
                 </button>
 
-                <button class="secondary-btn" id="resetDataBtn">
+                <button type="button" class="secondary-btn" id="resetDataBtn">
                     <i class="fa-solid fa-trash"></i>
                     Reset Application Data
                 </button>
@@ -1039,19 +1038,13 @@
 
     <!-- ================= EXTERNAL LIBRARIES ================= -->
 
-    <!-- Chart.js for future analytics -->
+    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 
     <!-- ================= APPLICATION JAVASCRIPT ================= -->
 
-    <!-- Core application -->
+    <!-- Complete application logic -->
     <script src="script.js"></script>
-
-    <!-- Fitness profile module -->
-    <script src="profile.js"></script>
-
-    <!-- Future stage modules will be connected here as they are created. -->
 
 </body>
 </html>
